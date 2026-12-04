@@ -1,0 +1,46 @@
+{
+ "invoice": "26/XI/003",
+ "supermarket": "PT Kage Dwijaya",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Agustus 2026",
+   "filia_amount": 117560,
+   "supermarket_doc": "Kwitansi Diamond (PT Kage Dwijaya) No 03886/POINS/IX/2026 - Diamond Poins (Entity 03, Price ID F002FO)",
+   "program": "Program Rafaksi Harga Produk Olaif di Diamond Poins - Potongan Harga Diskon 10% (SKP Surat Konfirmasi Promosi terlampir, Claim Minimum Rp 50.000)",
+   "periode_mulai": "2026-08-01",
+   "periode_akhir": "2026-08-31",
+   "periode_text": "1-31 Agustus 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "03", "store_name": "Diamond Poins", "product": "OLAIF PRO CLEAN TB MEDIUM 3P (34010412)", "qty": 2, "harga": 24500, "disc_pct": 0.1, "rafaksi_per_pcs": 2450, "dpp": 4900, "ppn": null, "total": 4900},
+    {"store_code": "03", "store_name": "Diamond Poins", "product": "OLAIF PRO CLEAN TB SOFT 3P (34010413)", "qty": 8, "harga": 24500, "disc_pct": 0.1, "rafaksi_per_pcs": 2450, "dpp": 19600, "ppn": null, "total": 19600},
+    {"store_code": "03", "store_name": "Diamond Poins", "product": "OLAIF CLASSIC FLOSS TOOTHPICK 50PC (34010425)", "qty": 35, "harga": 17400, "disc_pct": 0.1, "rafaksi_per_pcs": 1740, "dpp": 60900, "ppn": null, "total": 60900},
+    {"store_code": "03", "store_name": "Diamond Poins", "product": "OLAIF DOUBLE SEAL ZIPLOCK BAG 1.8LTR (37010089)", "qty": 12, "harga": 26800, "disc_pct": 0.1, "rafaksi_per_pcs": 2680, "dpp": 32160, "ppn": null, "total": 32160}
+   ],
+   "lampiran_total": 117560,
+   "check": "4 baris Olaif, semua diskon 10%: 4.900 + 19.600 + 60.900 + 32.160 = 117.560 = subtotal kwitansi 03886/POINS/IX/2026 = baris invoice Filia (117.560). Cocok persis.",
+   "notes": "Diamond Poins (Entity 03). Semua baris produk Olaif, mekanisme Potongan Harga 10%, periode promo 1-31 Agustus 2026 sesuai SKP Diamond yang sudah ditandatangani kedua pihak (Claim Minimum Rp 50.000). Lampiran tanpa PPN. Filia menulis 'Periode Agustus 2026' dan periode promo di lampiran juga Agustus 2026 (konsisten)."
+  },
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Agustus 2026",
+   "filia_amount": 72530,
+   "supermarket_doc": "Kwitansi Diamond (PT Kage Dwijaya) No 03473/REVO/IX/2026 - Diamond Revo (Entity 05, Price ID 5F002DP)",
+   "program": "Program Rafaksi Harga Produk Olaif di Diamond Revo - Potongan Harga Diskon 10% (SKP Surat Konfirmasi Promosi terlampir, Claim Minimum Rp 50.000)",
+   "periode_mulai": "2026-08-01",
+   "periode_akhir": "2026-08-31",
+   "periode_text": "1-31 Agustus 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "05", "store_name": "Diamond Revo", "product": "OLAIF PRO CLEAN TB MEDIUM 3P (34010412)", "qty": 2, "harga": 24500, "disc_pct": 0.1, "rafaksi_per_pcs": 2450, "dpp": 4900, "ppn": null, "total": 4900},
+    {"store_code": "05", "store_name": "Diamond Revo", "product": "OLAIF PRO CLEAN TB SOFT 3P (34010413)", "qty": 5, "harga": 24500, "disc_pct": 0.1, "rafaksi_per_pcs": 2450, "dpp": 12250, "ppn": null, "total": 12250},
+    {"store_code": "05", "store_name": "Diamond Revo", "product": "OLAIF CLASSIC FLOSS TOOTHPICK 50PC (34010425)", "qty": 11, "harga": 17400, "disc_pct": 0.1, "rafaksi_per_pcs": 1740, "dpp": 19140, "ppn": null, "total": 19140},
+    {"store_code": "05", "store_name": "Diamond Revo", "product": "OLAIF DOUBLE SEAL ZIPLOCK BAG 1.8LTR (37010089)", "qty": 1, "harga": 26800, "disc_pct": 0.1, "rafaksi_per_pcs": 2680, "dpp": 2680, "ppn": null, "total": 2680},
+    {"store_code": "05", "store_name": "Diamond Revo", "product": "OLAIF DURABLE CLEANING SPONGE 3P (38110174)", "qty": 4, "harga": 19400, "disc_pct": 0.1, "rafaksi_per_pcs": 1940, "dpp": 7760, "ppn": null, "total": 7760},
+    {"store_code": "05", "store_name": "Diamond Revo", "product": "OLAIF MAGIC SPONGE MULTI PURPOSE 4P (38110175)", "qty": 2, "harga": 33800, "disc_pct": 0.1, "rafaksi_per_pcs": 3380, "dpp": 6760, "ppn": null, "total": 6760}
+   ],
+   "lampiran_total": 53490,
+   "check": "ANOMALI REKONSILIASI. 6 baris Olaif semua diskon 10% = 4.900 + 12.250 + 19.140 + 2.680 + 7.760 + 6.760 = 53.490. TAPI subtotal kwitansi 03473/REVO/IX/2026 = baris invoice Filia = 72.530. Selisih 19.040 berasal dari 1 baris NON-OLAIF di lampiran: CLARA WASHING MACHINE CLEANER 500GR (item 40090030), qty 4 x gross 190.400 x 10% = 19.040. Jadi nilai Olaif saja (53.490) TIDAK cocok dengan yang ditagih Filia (72.530); selisih lebih bayar 19.040.",
+   "notes": "Diamond Revo (Entity 05). PENTING: subtotal lampiran 72.530 memuat 1 produk merek lain (CLARA, bukan Olaif) yaitu CLARA WASHING MACHINE CLEANER 500GR senilai rafaksi Rp 19.040 (qty 4, gross 190.400, disc 10%). Sesuai aturan hanya baris Olaif yang ditagih ke PT Laif, maka baris Clara dikeluarkan dari rows dan lampiran_total Olaif = 53.490. Namun Filia menagih penuh 72.530 (termasuk rafaksi Clara) sebagai 'Claim Rafaksi Olaif'. Perlu konfirmasi finance: apakah rafaksi Clara Rp 19.040 memang tanggung jawab PT Laif/Olaif, atau harus dipotong dari tagihan. SKP Diamond menandatangani Potongan Harga periode 1-31 Agustus 2026 (mayoritas Diskon 10%; satu baris tertulis Diskon 20% - produk Power Bleach/Magic Sponge, sulit dipastikan karena skew scan), namun semua item yang benar-benar diklaim dibebankan 10%. Lampiran tanpa PPN. Reviewer utama yang memutuskan status."
+  }
+ ]
+}

@@ -15,6 +15,14 @@ from src import config
 
 # id -> metadata batch
 BATCHES: dict[str, dict] = {
+    "november-2026": dict(
+        id="november-2026",
+        label="Claim rafraksi 12",
+        periode="November 2026",
+        # bulan tagih (acuan aturan "klaim > 12 bulan")
+        ref_date=dt.date(2026, 11, 30),
+        lampiran_dir=config.BATCHES_DIR / "2026-november" / "lampiran",
+    ),
     "oktnov-2026": dict(
         id="oktnov-2026",
         label="Claim rafraksi 11",
@@ -34,8 +42,8 @@ BATCHES: dict[str, dict] = {
 }
 
 # urutan tampil di dropdown (batch terbaru di atas)
-URUTAN = ["oktnov-2026", "agustus-2026"]
-DEFAULT = "oktnov-2026"
+URUTAN = ["november-2026", "oktnov-2026", "agustus-2026"]
+DEFAULT = "november-2026"
 
 
 def get(batch_id: str | None) -> dict:

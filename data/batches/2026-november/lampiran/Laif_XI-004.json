@@ -1,0 +1,25 @@
+{
+ "invoice": "26/XI/004",
+ "supermarket": "PT Lotte Mart Indonesia",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Oktober 2026",
+   "filia_amount": 13560,
+   "supermarket_doc": "Debit Note No 00009868",
+   "program": "KOMPENSASI PENURUNAN HARGA ATAS PRODUK OLAIF LIQUID DET 1L (ref 0426110575)",
+   "periode_mulai": "2026-10-16",
+   "periode_akhir": "2026-10-30",
+   "periode_text": "16-30 Oktober 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "04006", "store_name": "BINTARO", "product": "Olaif Liquid Det 1L", "qty": null, "harga": null, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": null, "ppn": null, "total": 3390},
+    {"store_code": "04010", "store_name": "MEDAN CENTRE POINT", "product": "Olaif Liquid Det 1L", "qty": null, "harga": null, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": null, "ppn": null, "total": 3390},
+    {"store_code": "04013", "store_name": "SOLO BARU", "product": "Olaif Liquid Det 1L", "qty": null, "harga": null, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": null, "ppn": null, "total": 3390},
+    {"store_code": "04021", "store_name": "GREEN PRAMUKA", "product": "Olaif Liquid Det 1L", "qty": null, "harga": null, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": null, "ppn": null, "total": 3390}
+   ],
+   "lampiran_total": 13560,
+   "check": "Debit Note No 00009868 Total Amount Rp 13.560 (PPN 0) = Grand Total invoice Filia 26/XI/004 Rp 13.560. Cocok persis, selisih Rp 0. Rincian 4 toko (Bintaro 04006, Medan Centre Point 04010, Solo Baru 04013, Green Pramuka 04021) menjumlah Rp 13.560.",
+   "notes": "Lotte Mart, program KOMPENSASI PENURUNAN HARGA (rafaksi) atas Olaif Liquid Det 1L, periode promo 16-30 Oktober 2026 (diambil dari lampiran/debit note Lotte, BUKAN 'Oktober 2026' yang ditulis di sampul Filia). PPN 0. PENTING: kolom 'Total Amount' per toko pada tabel rincian (halaman 3) TERPOTONG di tepi kanan scan asli -- foto dokumen Lotte ter-crop; dikonfirmasi dari gambar native beresolusi 3252x2508 yang tetap terpotong, jadi bukan efek render. Per baris hanya terbaca awalan '-3.' (negatif, kisaran Rp 3.xxx). Nilai Rp 3.390 per toko di sini adalah REKONSTRUKSI dari pembagian rata total debit note (13.560 / 4 toko = 3.390) dan konsisten dengan digit '-3.' yang terlihat; pembagian per toko sebenarnya bisa TIDAK rata. Satu-satunya angka pasti adalah Total Amount debit note = Rp 13.560. Tidak ada rincian qty/harga/disc di lampiran (hanya nilai rafaksi per toko), sehingga cek rafaksi = qty x harga x disc tidak dapat dihitung dari dokumen ini. Reviewer: pastikan 'Olaif Liquid Det 1L' punya disc rafaksi yang disepakati untuk PT Lotte Mart Indonesia di Oktober 2026 (Promo_Olaif_2026_1.xlsx) dan keempat toko tersebut termasuk dalam kesepakatan."
+  }
+ ]
+}

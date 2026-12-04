@@ -1,0 +1,27 @@
+{
+ "invoice": "26/XI/006",
+ "supermarket": "PT Kage Dwijaya",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Agustus 2026",
+   "filia_amount": 285700,
+   "supermarket_doc": "Kwitansi Diamond (PT Kage Dwijaya) No. 04099/MAG/X/2026; SKP/Surat Konfirmasi Promosi Diamond No. Pn26-7103 (toko MAG), Kode Supplier F002",
+   "program": "Program Rafaksi Harga Produk - Potongan Harga, Diskon 10% di Diamond MAG (kwitansi gabungan CAVE/CLARA/OLAIF; hanya baris OLAIF ditagih ke kami)",
+   "periode_mulai": "2026-08-01",
+   "periode_akhir": "2026-08-31",
+   "periode_text": "01 - 31 Agustus 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": null, "store_name": "Diamond MAG", "product": "Olaif Classic Floss Toothpick 50 Pcs (PLU 3401720)", "qty": 61, "harga": 19600, "disc_pct": 0.1, "rafaksi_per_pcs": 1960, "dpp": null, "ppn": null, "total": 119560},
+    {"store_code": null, "store_name": "Diamond MAG", "product": "Olaif Multi-Purpose Magic Sponge 4 Pcs (PLU 3811224)", "qty": 8, "harga": 33800, "disc_pct": 0.1, "rafaksi_per_pcs": 3380, "dpp": null, "ppn": null, "total": 27040},
+    {"store_code": null, "store_name": "Diamond MAG", "product": "Olaif Double Seal Ziplock Bag - 1.8 L 20 Pcs (22cm x 22cm) (PLU 3701126)", "qty": 14, "harga": 26800, "disc_pct": 0.1, "rafaksi_per_pcs": 2680, "dpp": null, "ppn": null, "total": 37520},
+    {"store_code": null, "store_name": "Diamond MAG", "product": "Olaif Durable Cleaning Sponge 3 pcs (PLU 3811223)", "qty": 10, "harga": 19500, "disc_pct": 0.1, "rafaksi_per_pcs": 1950, "dpp": null, "ppn": null, "total": 19500},
+    {"store_code": null, "store_name": "Diamond MAG", "product": "Olaif Pro Clean Toothbrush Medium 3 Pcs (PLU 3401705)", "qty": 16, "harga": 28900, "disc_pct": 0.1, "rafaksi_per_pcs": 2890, "dpp": null, "ppn": null, "total": 46240},
+    {"store_code": null, "store_name": "Diamond MAG", "product": "Olaif Pro Clean Toothbrush Soft 3 Pcs (PLU 3401706)", "qty": 14, "harga": 25600, "disc_pct": 0.1, "rafaksi_per_pcs": 2560, "dpp": null, "ppn": null, "total": 35840}
+   ],
+   "lampiran_total": 285700,
+   "check": "Total 6 baris rafaksi Olaif = 285.700 = Grand Total invoice Filia 285.700. Cocok persis (selisih Rp 0). Total kwitansi Diamond 344.540 = Olaif 285.700 + CAVE 16.000 + CLARA 42.840; hanya baris Olaif ditagih ke kami. Tiap baris: rafaksi = qty x harga x 10%, semua cocok.",
+   "notes": "Kwitansi Diamond MAG (PT Kage Dwijaya = Diamond Supermarket) No. 04099/MAG/X/2026, periode 01-31 Agustus 2026, metode 'Potong Tagihan'. Kwitansi GABUNGAN 3 merek senilai Rp344.540; baris non-Olaif DIKECUALIKAN (tidak ditagih ke kami): CAVE Face Serum For Brightening 20ml (PLU 3510893) 1x160.000 disc10% = 16.000, dan CLARA Washing Machine Cleaner 500gr (PLU 4009064) 9x47.600 disc10% = 42.840 (total non-Olaif 58.840). SKP/Surat Konfirmasi Promosi Diamond (Kode Supplier F002, No. Pn26-7103 toko MAG, received 24 Jul 2026) mengonfirmasi mekanisme Potongan Harga Diskon 10% untuk SEMUA item Olaif yang diklaim, periode 1-31 Aug 2026 -> sesuai kesepakatan. Filia menulis 'Periode Agustus 2026' (bulan tagih) yang kebetulan sama dengan periode promo asli di lampiran. Tidak ada PPN (VAT invoice Filia kosong), tidak ada biaya listing/Support New Item, tidak ada Member Day. Diamond mensyaratkan CLAIM MINIMUM Rp50.000 namun total klaim jauh di atas, tidak ada top-up. Catatan: SKP juga memuat item lain yang TIDAK diklaim periode ini (Cave Sunscreen UV Protection 30ml, Olaif Active Clean Laundry Pods 30 Pods disc 20%, Olaif Power Bleach Toilet Cleaner 500ml)."
+  }
+ ]
+}

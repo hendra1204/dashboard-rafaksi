@@ -1,0 +1,179 @@
+{
+ "invoice": "26/XI/007",
+ "supermarket": "PT. Akar Panji Ulung (Kem Chicks Pacific Place)",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Sample PT Akar Panji Ulung (Kemchick PP)",
+   "filia_amount": 163800,
+   "supermarket_doc": "Surat Jalan PT Filia Sukses Mandiri No SM-FSM 2512.00028, tanggal 11 Desember 2025 (Perihal: Pengiriman Barang Sample Olaif ke Kem Chicks Pacific Place)",
+   "program": "Claim Sample - penggantian 13 barang sample Olaif yang dikirim ke Kem Chicks Pacific Place (bukan diskon rafaksi)",
+   "periode_mulai": "2025-12-11",
+   "periode_akhir": "2025-12-11",
+   "periode_text": "Tanggal Surat Jalan 11 Desember 2025 (tanggal kirim sample; dokumen tidak menyebut periode promo)",
+   "includes_ppn": false,
+   "rows": [
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Classic Floss Toothpick 50 Pcs",
+     "qty": 1,
+     "harga": 11100,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 11100
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Pro Clean Toothbrush Medium 1 Pcs",
+     "qty": 1,
+     "harga": 6300,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 6300
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Pro Clean Toothbrush Medium 3 Pcs",
+     "qty": 1,
+     "harga": 15600,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 15600
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Pro Clean Toothbrush Soft 3 Pcs",
+     "qty": 1,
+     "harga": 15600,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 15600
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Smooth Ultra Floss 50m",
+     "qty": 1,
+     "harga": 16800,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 16800
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Durable Cleaning Sponge 3 pcs",
+     "qty": 1,
+     "harga": 10800,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 10800
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Double Seal Ziplock Bag - 1.3 L 20 pcs (17cm x 17cm)",
+     "qty": 1,
+     "harga": 8400,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 8400
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Double Seal Ziplock Bag - 3.5 L 20 Pcs (25cm x 32cm)",
+     "qty": 1,
+     "harga": 18000,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 18000
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Multi-Purpose Magic Sponge 4 Pcs",
+     "qty": 1,
+     "harga": 18900,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 18900
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Disposable Plastic Gloves 100 pcs",
+     "qty": 1,
+     "harga": 10200,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 10200
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Triple Blade Men's Shaver 5 Pcs",
+     "qty": 1,
+     "harga": 15000,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 15000
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Triple Blade Women's Shaver 3 Pcs",
+     "qty": 1,
+     "harga": 10800,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 10800
+    },
+    {
+     "store_code": null,
+     "store_name": "Kem Chicks Pacific Place",
+     "product": "Olaif Pro Clean Toothbrush Soft 1 Pcs",
+     "qty": 1,
+     "harga": 6300,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": null,
+     "ppn": null,
+     "total": 6300
+    }
+   ],
+   "lampiran_total": 163800,
+   "check": "Lampiran = Surat Jalan PT Filia No SM-FSM 2512.00028 (11 Des 2025), berisi 13 item sample Olaif @ 1 pcs. Ke-13 item & qty COCOK dengan 13 baris di invoice Filia. Surat Jalan TIDAK mencantumkan harga, jadi nilai per baris diambil dari invoice (hal.1). Jumlah 13 baris invoice = 163.800 = Grand Total Filia (Total 163.800, VAT kosong) dan sesuai terbilang 'seratus enam puluh tiga ribu delapan ratus rupiah'. Selisih Rp 0.",
+   "notes": "BUKAN klaim rafaksi/diskon. Ini 'Claim Sample' = penggantian biaya 13 barang sample Olaif yang dikirim ke toko Kem Chicks Pacific Place (PT Akar Panji Ulung). Lampiran berupa SURAT JALAN dari PT Filia sendiri (bukan debit note/kwitansi supermarket) dan tanpa harga; harga per item diambil dari invoice hal.1. Tidak ada PPN (kotak VAT kosong). Jeda waktu panjang: barang dikirim 11 Des 2025 tetapi baru ditagih 21 Nov 2026 (~11 bulan). Semua 13 baris adalah produk Olaif (tidak ada merek lain). force_status sengaja TIDAK diisi karena ini bukan biaya listing/Support New Item; kategori klaim sample ini di luar kesepakatan rafaksi dan sebaiknya dikonfirmasi reviewer utama (apakah penggantian sample ke Kemchick disetujui, dan apakah jeda ~11 bulan dapat diterima).",
+   "force_status": "konfirmasi",
+   "force_alasan": "Klaim penggantian barang SAMPLE (bukan rafaksi diskon) - tidak tercantum di kesepakatan rafaksi dan ada jeda tagih panjang (barang dikirim jauh sebelum ditagih). Perlu konfirmasi finance apakah penggantian sample ini disetujui."
+  }
+ ]
+}

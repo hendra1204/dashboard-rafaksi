@@ -1,0 +1,59 @@
+{
+ "invoice": "26/XI/008",
+ "supermarket": "PT Kage Dwijaya",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Sample PT Kage Dwijaya",
+   "filia_amount": 32400,
+   "supermarket_doc": "Surat Jalan PT Filia Sukses Mandiri No SM-FSM.2601.008 tgl 07 Januari 2026 (Perihal: Pengiriman Barang Sample Olaif ke PT Kage Dwijaya)",
+   "program": "Claim Sample (penggantian 3 unit barang contoh/sample Olaif yang dikirim ke toko) - BUKAN rafaksi/diskon promo",
+   "periode_mulai": "2026-01-07",
+   "periode_akhir": "2026-01-07",
+   "periode_text": "Surat Jalan tgl 07 Januari 2026 (tanggal kirim sample; tidak ada periode promo)",
+   "includes_ppn": false,
+   "rows": [
+    {
+     "store_code": null,
+     "store_name": null,
+     "product": "Olaif Triple Blade Men's Shaver 5's",
+     "qty": 1,
+     "harga": 15000,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": 15000,
+     "ppn": null,
+     "total": 15000
+    },
+    {
+     "store_code": null,
+     "store_name": null,
+     "product": "Olaif Triple Blade Women's Shaver 3's",
+     "qty": 1,
+     "harga": 10800,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": 10800,
+     "ppn": null,
+     "total": 10800
+    },
+    {
+     "store_code": null,
+     "store_name": null,
+     "product": "Olaif Bottle Cleaning Sponge - Green",
+     "qty": 1,
+     "harga": 6600,
+     "disc_pct": null,
+     "rafaksi_per_pcs": null,
+     "dpp": 6600,
+     "ppn": null,
+     "total": 6600
+    }
+   ],
+   "lampiran_total": 32400,
+   "check": "COCOK. Surat Jalan (lampiran hal. 2) mencantumkan 3 item sample dengan qty 1 Pcs masing-masing, sama persis dengan 3 baris di invoice Filia hal. 1. Nilai: 15.000 + 10.800 + 6.600 = 32.400 = Total = Grand Total invoice Filia. Selisih Rp 0. Catatan: Surat Jalan hanya memuat nama barang + qty (tanpa harga); nilai rupiah per baris diambil dari invoice Filia.",
+   "notes": "ANOMALI - jenis klaim tidak biasa: ini klaim SAMPLE (penggantian 3 unit barang contoh Olaif), BUKAN klaim rafaksi/diskon promo. Lampiran hal. 2 adalah Surat Jalan milik PT Filia Sukses Mandiri sendiri (No SM-FSM.2601.008, 07 Jan 2026), bukan debit note/kwitansi supermarket - jadi TIDAK ada % diskon, harga toko, maupun periode promo untuk dicocokkan ke kesepakatan rafaksi. Tiap unit ditagih pada harga jual: Men's Shaver 5s Rp15.000, Women's Shaver 3s Rp10.800, Bottle Cleaning Sponge Green Rp6.600; total Rp32.400, VAT kosong (tanpa PPN). PT Kage Dwijaya = Diamond Supermarket. Jeda waktu: sample dikirim 07 Jan 2026 tapi baru ditagih 21 Nov 2026 (~10,5 bulan). Perlu keputusan finance apakah penggantian biaya sample ini disetujui, karena berada di luar skema rafaksi. (force_status sengaja TIDAK diisi: bukan biaya listing/Support New Item, diserahkan ke reviewer utama.)",
+   "force_status": "konfirmasi",
+   "force_alasan": "Klaim penggantian barang SAMPLE (bukan rafaksi diskon) - tidak tercantum di kesepakatan rafaksi dan ada jeda tagih panjang (barang dikirim jauh sebelum ditagih). Perlu konfirmasi finance apakah penggantian sample ini disetujui."
+  }
+ ]
+}
