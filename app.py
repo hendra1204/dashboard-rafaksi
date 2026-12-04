@@ -16,7 +16,7 @@ import streamlit as st
 
 from dotenv import load_dotenv
 
-from src import batches, config, ekspor, keputusan, penyimpanan
+from src import batches, config, ekspor, keputusan, nama_batch, penyimpanan
 from src.dashboard_data import siapkan_data
 from src.referensi import fmt_rp
 
@@ -33,10 +33,30 @@ except Exception:
 st.set_page_config(page_title="Cek Klaim Rafaksi Olaif", layout="wide",
                    initial_sidebar_state="collapsed")
 
+@st.cache_data(ttl=300, show_spinner=False)
+def _nama_batch_custom() -> dict:
+    """Nama batch pilihan pengguna (di-cache; dibersihkan saat ada perubahan)."""
+    try:
+        return nama_batch.muat()
+    except Exception:
+        return {}
+
+
 # --- batch tagihan aktif (dipilih lewat dropdown di header) ---
 # Selectbox menyimpan LABEL di st.session_state["batch_sel_label"]; di sini
-# label dipetakan balik ke id batch, lalu diambil metadatanya.
-_batch_by_label = {lab: bid for bid, lab in batches.pilihan()}
+# label dipetakan balik ke id batch, lalu diambil metadatanya. Nama tampil batch
+# bisa diganti pengguna (tombol "Ganti nama batch") -> _NAMA_CUSTOM menimpanya.
+_NAMA_CUSTOM = _nama_batch_custom()
+_PILIHAN = batches.pilihan(_NAMA_CUSTOM)                  # [(id, label), ...]
+# Setelah ganti nama: pertahankan batch yang sama di dropdown dengan label baru.
+_pilih_id = st.session_state.pop("_batch_pilih_id", None)
+if _pilih_id:
+    st.session_state["batch_sel_label"] = batches.label(_pilih_id, _NAMA_CUSTOM)
+_batch_by_label = {lab: bid for bid, lab in _PILIHAN}
+# Jaga-jaga: bila label tersimpan tak ada lagi di daftar (nama diubah di sesi
+# lain), jangan biarkan selectbox error -> balik ke opsi pertama.
+if st.session_state.get("batch_sel_label") not in _batch_by_label:
+    st.session_state.pop("batch_sel_label", None)
 SEL_BATCH = batches.get(_batch_by_label.get(st.session_state.get("batch_sel_label"), batches.DEFAULT))
 REF_DATE = SEL_BATCH["ref_date"]
 BATCH_ID = SEL_BATCH["id"]
@@ -354,6 +374,35 @@ def _dlg_unggah_invoice():
         st.rerun()
 
 
+@st.dialog("Ganti nama batch")
+def _dlg_rename_batch():
+    bawaan = batches.label_bawaan(BATCH_ID)
+    sekarang = batches.label(BATCH_ID, _nama_batch_custom())
+    st.caption("Ganti nama tampil batch yang sedang dipilih. Nama ini muncul di "
+               "dropdown. Tersimpan permanen"
+               + (" (online)." if penyimpanan.aktif() else " di PC ini."))
+    st.write("Nama sekarang:", sekarang)
+    baru = st.text_input("Nama baru", value=sekarang, max_chars=60,
+                         key=f"rename_input_{BATCH_ID}")
+    c1, c2 = st.columns(2)
+    with c1:
+        if st.button("Simpan", key="rename_save", type="primary",
+                     use_container_width=True, disabled=not baru.strip()):
+            nama_batch.simpan(BATCH_ID, baru)
+            _nama_batch_custom.clear()
+            st.session_state["_batch_pilih_id"] = BATCH_ID   # pertahankan batch ini
+            st.toast("Nama batch disimpan.", icon="✅")
+            st.rerun()
+    with c2:
+        if st.button("Kembalikan ke bawaan", key="rename_reset",
+                     use_container_width=True, disabled=(sekarang == bawaan)):
+            nama_batch.simpan(BATCH_ID, "")                  # hapus override
+            _nama_batch_custom.clear()
+            st.session_state["_batch_pilih_id"] = BATCH_ID
+            st.toast("Nama dikembalikan ke bawaan.", icon="↩️")
+            st.rerun()
+
+
 # --------------------------------------------------------------------------- header
 _excel = ekspor.bangun_excel_bytes(D, decisions, PERIODE)
 _excel_name = "Rekap_Klaim_Rafaksi_" + PERIODE.replace(" ", "_").replace("–", "-") + ".xlsx"
@@ -365,8 +414,10 @@ with h[0]:
                 '<h1 class="apptitle">Cek klaim rafaksi</h1></div>', unsafe_allow_html=True)
 with h[1]:
     st.markdown('<div class="hdr"><div class="batch">Batch tagihan</div></div>', unsafe_allow_html=True)
-    _batch_labels = [lab for _, lab in batches.pilihan()]
+    _batch_labels = [lab for _, lab in _PILIHAN]
     st.selectbox("Batch", _batch_labels, label_visibility="collapsed", key="batch_sel_label")
+    if st.button("✏️ Ganti nama batch", key="btn_rename_batch", use_container_width=True):
+        _dlg_rename_batch()
 with h[2]:
     if st.button("Upload file rafaksi", key="up_kes", use_container_width=True):
         _dlg_unggah_kesepakatan()

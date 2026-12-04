@@ -43,6 +43,23 @@ def get(batch_id: str | None) -> dict:
     return BATCHES.get(batch_id or "") or BATCHES[DEFAULT]
 
 
-def pilihan() -> list[tuple[str, str]]:
-    """[(id, label), ...] untuk selectbox, sesuai URUTAN."""
-    return [(bid, BATCHES[bid]["label"]) for bid in URUTAN if bid in BATCHES]
+def label(batch_id: str, nama_custom: dict[str, str] | None = None) -> str:
+    """Nama tampil batch: pakai nama custom pengguna bila ada, selainnya bawaan."""
+    bawaan = (BATCHES.get(batch_id) or BATCHES[DEFAULT])["label"]
+    return (nama_custom or {}).get(batch_id) or bawaan
+
+
+def label_bawaan(batch_id: str) -> str:
+    """Label asli dari kode (sebelum diganti pengguna)."""
+    return (BATCHES.get(batch_id) or BATCHES[DEFAULT])["label"]
+
+
+def pilihan(nama_custom: dict[str, str] | None = None) -> list[tuple[str, str]]:
+    """[(id, label), ...] untuk selectbox, sesuai URUTAN.
+
+    ``nama_custom`` (opsional) = {batch_id: nama} dari :mod:`src.nama_batch`
+    untuk menimpa label bawaan dengan nama pilihan pengguna.
+    """
+    ov = nama_custom or {}
+    return [(bid, ov.get(bid) or BATCHES[bid]["label"])
+            for bid in URUTAN if bid in BATCHES]
