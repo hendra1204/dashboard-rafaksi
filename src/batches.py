@@ -17,7 +17,7 @@ from src import config
 BATCHES: dict[str, dict] = {
     "oktnov-2026": dict(
         id="oktnov-2026",
-        label="Oktober–November 2026",
+        label="Claim rafraksi 11",
         periode="Okt–Nov 2026",
         # bulan tagih (acuan aturan "klaim > 12 bulan")
         ref_date=dt.date(2026, 11, 30),
