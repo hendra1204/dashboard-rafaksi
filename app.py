@@ -15,7 +15,7 @@ import os
 import time
 
 import streamlit as st
-import streamlit.components.v1 as components
+from streamlit_cookies_controller import CookieController
 
 from dotenv import load_dotenv
 
@@ -229,12 +229,14 @@ def _load(batch_id: str, ref_iso: str, lampiran_dir: str, periode: str, ver: str
 
 # --------------------------------------------------------------- gerbang kata sandi
 # Sesi login bertahan saat halaman di-refresh: setelah login, token bertanda-tangan
-# (HMAC) disimpan di COOKIE browser (bukan st.query_params yang tidak kompatibel
-# dengan Streamlit Cloud). Cookie berumur 15 menit; diperpanjang saat ada aktivitas.
-# Idle 15 menit -> cookie kadaluarsa / token lewat -> login lagi. Cek idle dalam-sesi
-# dilakukan di sisi server (Python).
+# (HMAC) disimpan di COOKIE browser lewat komponen JS (CookieController). Cara ini
+# jalan di Streamlit Cloud -- berbeda dari st.query_params (bikin halaman blank) dan
+# st.context.cookies (selalu kosong di Cloud karena proxy membuang cookie dari header).
+# Cookie berumur 15 menit; diperpanjang tiap ada aktivitas. Idle 15 menit -> cookie
+# kadaluarsa / token lewat -> login lagi. Cek idle dalam-sesi juga di sisi server.
 IDLE_TTL = 15 * 60  # detik
 COOKIE = "olaif_sid"
+_CK_KEY = "olaif_ck"  # key session_state tempat CookieController menaruh hasil baca
 
 
 def _token_rahasia() -> bytes:
@@ -257,59 +259,44 @@ def _token_exp(tok: str | None) -> int:
         return 0
 
 
-def _baca_cookie() -> str | None:
-    """Baca cookie token dari request (native, sinkron, tanpa quirk timing)."""
-    try:
-        return st.context.cookies.get(COOKIE)
-    except Exception:
-        return None
-
-
-def _tulis_cookie_js(token: str | None = None, hapus: bool = False):
-    """Set/hapus cookie lewat JS kecil di iframe srcdoc (same-origin -> window.parent).
-    Tidak memakai st.query_params (yang bikin blank di Streamlit Cloud)."""
-    if hapus:
-        c = f'{COOKIE}=; max-age=0; path=/; SameSite=Strict'
-    else:
-        c = f'{COOKIE}={token}; max-age={IDLE_TTL}; path=/; SameSite=Strict'
-    components.html(
-        '<script>try{window.parent.document.cookie=' + repr(c).replace("'", '"') + ';}catch(e){}</script>',
-        height=0,
-    )
-
-
 def _gerbang_sandi():
     sandi = (os.getenv("DASHBOARD_PASSWORD") or "").strip()
     if not sandi:
         return  # tanpa sandi di .env -> bebas (mis. pemakaian di LAN)
 
+    # Komponen cookie: membaca cookie dari browser lewat JS lalu mengembalikannya ke
+    # Python. Pada run pertama setelah halaman dimuat, hasilnya belum ada; komponen
+    # round-trip sekali lalu memicu rerun. Tunggu sampai siap supaya tidak "flash".
+    ck = CookieController(key=_CK_KEY)
+    if _CK_KEY not in st.session_state:
+        st.markdown(
+            '<div style="max-width:400px;margin:22vh auto;text-align:center" '
+            'class="muted small">Memuat…</div>', unsafe_allow_html=True)
+        st.stop()
+
     now = int(time.time())
     baru_logout = False
-
-    # [DEBUG STAGING] tampilkan apa yang dilihat server dari cookie request.
-    try:
-        _ck = dict(st.context.cookies)
-    except Exception as _e:
-        _ck = {"__err__": str(_e)}
-    st.caption(f"DBG cookies keys={list(_ck.keys())} olaif_sid={_ck.get(COOKIE)!r}")
 
     # Sudah login di sesi ini: cek idle di sisi server, lalu perpanjang cookie.
     if st.session_state.get("auth_ok"):
         if now - int(st.session_state.get("last_activity", now)) > IDLE_TTL:
             st.session_state.pop("auth_ok", None)   # idle > 15 menit -> logout
             baru_logout = True
-            _tulis_cookie_js(hapus=True)
+            try:
+                ck.remove(COOKIE)
+            except Exception:
+                pass
         else:
             st.session_state["last_activity"] = now
-            _tulis_cookie_js(_buat_token())
+            ck.set(COOKIE, _buat_token(), max_age=IDLE_TTL)   # perpanjang (sliding)
             return
 
     # Belum login di sesi ini: pulihkan dari cookie (bertahan saat refresh).
     if not baru_logout and not st.session_state.get("auth_ok"):
-        if _token_exp(_baca_cookie()) > now:
+        if _token_exp(ck.get(COOKIE)) > now:
             st.session_state.auth_ok = True
             st.session_state["last_activity"] = now
-            _tulis_cookie_js(_buat_token())
+            ck.set(COOKIE, _buat_token(), max_age=IDLE_TTL)
             return
 
     st.markdown(
