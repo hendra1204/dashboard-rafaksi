@@ -10,7 +10,6 @@ import datetime as dt
 import glob
 import html
 import os
-import time
 
 import streamlit as st
 
@@ -430,29 +429,21 @@ with h[4]:
                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                        key="dl_excel", use_container_width=True)
 
-# --- tombol Generate: muncul setelah file rafaksi + invoice diupload di sesi ini ---
-if st.session_state.get("ung_rafaksi") and st.session_state.get("ung_invoice"):
-    g = st.columns([3.4, 1.15], vertical_alignment="center")
-    with g[0]:
-        st.markdown(
-            '<div class="gen-note">📄 File rafaksi & invoice sudah di-upload — '
-            'klik <b>Generate</b> untuk memproses dan membuat rekap terbaru.</div>',
-            unsafe_allow_html=True)
-    with g[1]:
-        if st.button("⚙️ Generate", key="btn_generate", type="primary",
-                     use_container_width=True):
-            with st.spinner("Memproses & membuat rekap…"):
-                st.cache_data.clear()
-                time.sleep(0.6)
+# --- setelah upload: ingatkan bahwa PDF perlu dibaca Claude Code (gratis) agar muncul ---
+if st.session_state.get("ung_rafaksi") or st.session_state.get("ung_invoice"):
+    st.markdown(
+        '<div class="gen-note">✅ <b>File sudah tersimpan.</b> Tapi isinya belum otomatis '
+        'masuk ke dashboard — file PDF perlu <b>dibaca dulu oleh Claude Code</b> (gratis). '
+        'Buka sesi Claude Code, lalu minta: '
+        '<i>"tolong baca invoice baru di data/invoice"</i>. Setelah dibaca dan dipublikasikan, '
+        'hasilnya muncul sebagai batch di dropdown "Batch tagihan" di atas.</div>',
+        unsafe_allow_html=True)
+    _ok = st.columns([3.4, 1.15], vertical_alignment="center")
+    with _ok[1]:
+        if st.button("Mengerti, tutup", key="btn_paham", use_container_width=True):
             st.session_state["ung_rafaksi"] = False
             st.session_state["ung_invoice"] = False
-            st.session_state["generated_at"] = dt.datetime.now()
-            st.toast("Rekap berhasil dibuat ulang dari data terbaru.", icon="✅")
             st.rerun()
-elif st.session_state.get("generated_at"):
-    _ga = st.session_state["generated_at"]
-    st.markdown(f'<div class="gen-stamp">Rekap terakhir dibuat: '
-                f'{_ga.strftime("%d %b %Y, %H:%M")}</div>', unsafe_allow_html=True)
 
 # stepper (langkah 4 dinamis sesuai keputusan tersimpan)
 steps = [dict(s) for s in D["stepper"]]
