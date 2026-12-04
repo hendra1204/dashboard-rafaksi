@@ -16,7 +16,7 @@ import streamlit as st
 
 from dotenv import load_dotenv
 
-from src import config, ekspor, keputusan, penyimpanan
+from src import batches, config, ekspor, keputusan, penyimpanan
 from src.dashboard_data import siapkan_data
 from src.referensi import fmt_rp
 
@@ -33,8 +33,15 @@ except Exception:
 st.set_page_config(page_title="Cek Klaim Rafaksi Olaif", layout="wide",
                    initial_sidebar_state="collapsed")
 
-REF_DATE = dt.date(2026, 10, 28)
-BATCH_ID = "agustus-2026"
+# --- batch tagihan aktif (dipilih lewat dropdown di header) ---
+# Selectbox menyimpan LABEL di st.session_state["batch_sel_label"]; di sini
+# label dipetakan balik ke id batch, lalu diambil metadatanya.
+_batch_by_label = {lab: bid for bid, lab in batches.pilihan()}
+SEL_BATCH = batches.get(_batch_by_label.get(st.session_state.get("batch_sel_label"), batches.DEFAULT))
+REF_DATE = SEL_BATCH["ref_date"]
+BATCH_ID = SEL_BATCH["id"]
+LAMPIRAN_DIR = str(SEL_BATCH["lampiran_dir"])
+PERIODE = SEL_BATCH["periode"]
 
 # --------------------------------------------------------------------------- CSS
 CSS = """
@@ -192,8 +199,9 @@ def _src_version() -> str:
 
 
 @st.cache_data(show_spinner=False)
-def _load(ref_iso: str, ver: str):
-    return siapkan_data(dt.date.fromisoformat(ref_iso))
+def _load(batch_id: str, ref_iso: str, lampiran_dir: str, periode: str, ver: str):
+    return siapkan_data(dt.date.fromisoformat(ref_iso),
+                        lampiran_dir=lampiran_dir, periode_label=periode)
 
 
 # --------------------------------------------------------------- gerbang kata sandi
@@ -232,9 +240,12 @@ if penyimpanan.aktif() and not st.session_state.get("_sync_storage"):
         pass
     st.session_state["_sync_storage"] = True
 
-D = _load(REF_DATE.isoformat(), _src_version())
-if "sel_sm" not in st.session_state:
-    st.session_state.sel_sm = "Aeon"
+D = _load(BATCH_ID, REF_DATE.isoformat(), LAMPIRAN_DIR, PERIODE, _src_version())
+# Supermarket terpilih untuk garis waktu: default ke yang pertama bila pilihan
+# lama tak ada di batch ini (mis. ganti batch -> "Aeon" tak ada di batch baru).
+_tokos = [p["toko"] for p in D["per_supermarket"]]
+if st.session_state.get("sel_sm") not in _tokos:
+    st.session_state.sel_sm = _tokos[0] if _tokos else ""
 
 try:
     decisions = keputusan.muat(BATCH_ID)          # {temuan_id: {status, catatan, ...}}
@@ -344,7 +355,8 @@ def _dlg_unggah_invoice():
 
 
 # --------------------------------------------------------------------------- header
-_excel = ekspor.bangun_excel_bytes(D, decisions, "Agustus 2026")
+_excel = ekspor.bangun_excel_bytes(D, decisions, PERIODE)
+_excel_name = "Rekap_Klaim_Rafaksi_" + PERIODE.replace(" ", "_").replace("–", "-") + ".xlsx"
 h = st.columns([2.7, 2.1, 1.2, 1.2, 1.05], vertical_alignment="center")
 with h[0]:
     st.markdown('<span class="hdr-marker"></span>'
@@ -353,7 +365,8 @@ with h[0]:
                 '<h1 class="apptitle">Cek klaim rafaksi</h1></div>', unsafe_allow_html=True)
 with h[1]:
     st.markdown('<div class="hdr"><div class="batch">Batch tagihan</div></div>', unsafe_allow_html=True)
-    st.selectbox("Batch", [D["batch_label"]], label_visibility="collapsed", key="batch_sel")
+    _batch_labels = [lab for _, lab in batches.pilihan()]
+    st.selectbox("Batch", _batch_labels, label_visibility="collapsed", key="batch_sel_label")
 with h[2]:
     if st.button("Upload file rafaksi", key="up_kes", use_container_width=True):
         _dlg_unggah_kesepakatan()
@@ -362,7 +375,7 @@ with h[3]:
         _dlg_unggah_invoice()
 with h[4]:
     st.download_button("Unduh Excel", data=_excel,
-                       file_name="Rekap_Klaim_Rafaksi_Agustus_2026.xlsx",
+                       file_name=_excel_name,
                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                        key="dl_excel", use_container_width=True)
 
@@ -436,7 +449,9 @@ def _pct(x):
 
 
 # --------------------------------------------------------------------------- hero
-selisih_txt = f"Cocok, selisih {fmt_rp(abs(R['selisih_lampiran']))}"
+_sel = abs(R["selisih_lampiran"])
+selisih_txt = (f"Cocok, selisih {fmt_rp(_sel)}" if _sel < 100
+               else f"Selisih {fmt_rp(_sel)} (top-up klaim minimum)")
 st.markdown(f"""
 <div class="card">
   <div class="hero">

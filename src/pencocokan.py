@@ -99,6 +99,21 @@ def _months_before(ref: dt.date, n: int = 12) -> dt.date:
 def classify_claim(claim: Claim, index, ref_date: dt.date = BATCH_REF_DEFAULT) -> Hasil:
     amt = claim.filia_amount
     h = Hasil(claim=claim)
+    pt_lookup = getattr(claim, "pt_match", "") or claim.pt
+
+    # 0) Status dipaksa manual (mis. biaya listing / Support New Item yang
+    #    BUKAN rafaksi diskon, jadi tak bisa dicek per produk ke kesepakatan).
+    forced = getattr(claim, "force_status", None)
+    if forced:
+        fs = str(forced).strip().lower()
+        if fs.startswith("luar") or fs.startswith("di luar"):
+            h.luar, h.status = amt, LUAR
+        elif fs.startswith("sesuai"):
+            h.sesuai, h.status = amt, SESUAI
+        else:   # "konfirmasi" / "perlu konfirmasi" (default bila tak dikenali)
+            h.konfirmasi, h.status = amt, KONFIRMASI
+        h.alasan = getattr(claim, "force_alasan", "") or "Status ditetapkan manual"
+        return h
 
     # 1) PPN ikut ditagih (Food Hall)
     if claim.includes_ppn:
@@ -129,18 +144,20 @@ def classify_claim(claim: Claim, index, ref_date: dt.date = BATCH_REF_DEFAULT) -
     prod_rows = [r for r in claim.rows if r.get("product")]
     if prod_rows:
         luar = 0.0
+        rows_total = 0.0
         for r in prod_rows:
             amount = r.get("total")
             if amount is None:
                 amount = r.get("dpp") or 0
+            rows_total += amount or 0
             kanonik, dikenali = resolve(r.get("product"))
             if not dikenali:
                 srow, note = SESUAI, "nama produk belum dipetakan (dipercaya)"
             else:
-                match = agreement_rows(index, claim.pt, kanonik, claim.periode_mulai, claim.periode_akhir)
+                match = agreement_rows(index, pt_lookup, kanonik, claim.periode_mulai, claim.periode_akhir)
                 if match:
                     srow, note = SESUAI, "cocok disc kesepakatan"
-                elif _product_known_for_pt(index, claim.pt, kanonik):
+                elif _product_known_for_pt(index, pt_lookup, kanonik):
                     srow, note = LUAR, "tidak ada disc untuk produk ini di bulan klaim"
                     luar += amount
                 else:
@@ -152,11 +169,23 @@ def classify_claim(claim: Claim, index, ref_date: dt.date = BATCH_REF_DEFAULT) -
                 amount=amount, status=srow, note=note,
             ))
         h.luar = round(luar, 2)
-        h.sesuai = amt - h.luar
-        if h.luar > 0 and h.sesuai > 0:
-            h.status, h.alasan = LUAR, "Sebagian produk di luar kesepakatan"
-        elif h.luar > 0:
-            h.status, h.alasan = LUAR, "Produk di luar kesepakatan"
+        # Top-up klaim minimum: bila Filia menagih LEBIH dari jumlah rafaksi di
+        # lampiran (mis. Diamond "CLAIM MINIMUM RP 50.000"), selisihnya bukan
+        # rafaksi -> perlu konfirmasi. Toleransi <= Rp50 dianggap pembulatan.
+        gap = round(amt - rows_total, 2)
+        if gap > 50:
+            h.konfirmasi = gap
+        h.sesuai = round(amt - h.luar - h.konfirmasi, 2)
+        if h.luar > 0:
+            h.status = LUAR
+            h.alasan = ("Sebagian produk di luar kesepakatan" if h.sesuai > 0
+                        else "Produk di luar kesepakatan")
+            if h.konfirmasi > 0:
+                h.alasan += f"; selisih top-up klaim minimum Rp{h.konfirmasi:,.0f} perlu konfirmasi"
+        elif h.konfirmasi > 0:
+            h.status = KONFIRMASI
+            h.alasan = (f"Rafaksi lampiran Rp{rows_total:,.0f}, ditagih Rp{amt:,.0f}; "
+                        f"selisih Rp{h.konfirmasi:,.0f} (top-up klaim minimum) perlu konfirmasi")
         else:
             h.status, h.alasan = SESUAI, "Semua produk cocok / dipercaya"
         return h

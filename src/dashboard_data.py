@@ -79,7 +79,7 @@ def _sumber_lampiran():
 
 
 def siapkan_data(ref_date: dt.date = BATCH_REF_DEFAULT,
-                 lampiran_dir=None) -> dict:
+                 lampiran_dir=None, periode_label: str | None = None) -> dict:
     df = load_kesepakatan()
     claims = load_lampiran_dir(lampiran_dir or _sumber_lampiran())
     hasil, agg = evaluate(df, claims, ref_date)
@@ -107,18 +107,23 @@ def siapkan_data(ref_date: dt.date = BATCH_REF_DEFAULT,
     )
 
     # ---- per supermarket ----
-    by_sm: dict[tuple[str, str], dict] = {}
+    # Dikelompokkan per TOKO (nama store), bukan per PT, supaya satu toko dengan
+    # beberapa badan hukum (mis. Duta Buah: PT Duta Cahaya Sukses + PT Duta
+    # Mandiri Jaya) tampil sebagai satu baris. PT-nya digabung di kolom kecil.
+    by_sm: dict[str, dict] = {}
     for h in hasil:
         c = h.claim
-        key = (c.toko or c.pt, c.pt)
-        d = by_sm.setdefault(key, dict(claims=[], ditagih=0.0, sesuai=0.0, konf=0.0, luar=0.0))
+        key = c.toko or c.pt
+        d = by_sm.setdefault(key, dict(claims=[], ditagih=0.0, sesuai=0.0, konf=0.0, luar=0.0, pts=[]))
         d["claims"].append(c)
         d["ditagih"] += c.filia_amount
         d["sesuai"] += h.sesuai
         d["konf"] += h.konfirmasi
         d["luar"] += h.luar
+        if c.pt and c.pt not in d["pts"]:
+            d["pts"].append(c.pt)
     per_supermarket = []
-    for (toko, pt), d in sorted(by_sm.items(), key=lambda kv: -kv[1]["ditagih"]):
+    for toko, d in sorted(by_sm.items(), key=lambda kv: -kv[1]["ditagih"]):
         if d["konf"] == 0 and d["luar"] == 0:
             komposisi = "Semua sesuai"
         else:
@@ -129,7 +134,8 @@ def siapkan_data(ref_date: dt.date = BATCH_REF_DEFAULT,
                 bits.append(f"di luar {fmt_short(d['luar'])}")
             komposisi = ", ".join(bits)
         per_supermarket.append(dict(
-            toko=toko, pt=pt, klaim=_filia_line_count(d["claims"]), ditagih=round(d["ditagih"]),
+            toko=toko, pt=" / ".join(d["pts"]), klaim=_filia_line_count(d["claims"]),
+            ditagih=round(d["ditagih"]),
             sesuai=round(d["sesuai"]), konf=round(d["konf"]), luar=round(d["luar"]),
             komposisi=komposisi,
         ))
@@ -147,12 +153,12 @@ def siapkan_data(ref_date: dt.date = BATCH_REF_DEFAULT,
     stepper = [
         dict(n=1, title="Kesepakatan rafraksi", sub=f"{df['sumber_file'].nunique()} file, {n_baris_kesepakatan:,} baris disc".replace(",", "."), state="done"),
         dict(n=2, title="Invoice dan lampiran", sub=f"{n_invoice} PDF, {n_baris_lampiran:,} baris dibaca".replace(",", "."), state="done"),
-        dict(n=3, title="Pengecekan agent", sub=f"{n_temuan} temuan, selesai {ref_date:%d} Okt", state="done"),
+        dict(n=3, title="Pengecekan agent", sub=f"{n_temuan} temuan diperiksa", state="done"),
         dict(n=4, title="Keputusan finance", sub=f"{n_temuan} temuan menunggu", state="wait"),
     ]
 
     return dict(
-        batch_label=f"PT Filia Sukses Mandiri, Agustus 2026 ({n_invoice} invoice)",
+        batch_label=f"PT Filia Sukses Mandiri, {periode_label or 'Agustus 2026'} ({n_invoice} invoice)",
         stepper=stepper, ringkasan=ringkasan, per_supermarket=per_supermarket,
         temuan=temuan, timelines=timelines, dobel=dobel,
         hasil=hasil, agg=agg,
@@ -180,10 +186,10 @@ def _buat_temuan(hasil) -> list[dict]:
                        f"Bila tidak, tolak ketiga klaim ini."),
         ))
 
-    # 2) PPN per PT
+    # 2) PPN per PT (lampiran ber-PPN, mis. Food Hall)
     ppn = defaultdict(list)
     for h in hasil:
-        if "PPN" in h.alasan:
+        if h.claim.includes_ppn:
             ppn[(h.claim.toko, h.claim.pt)].append(h)
     for (toko, pt), hs in ppn.items():
         total = sum(h.konfirmasi for h in hs)
@@ -259,6 +265,41 @@ def _buat_temuan(hasil) -> list[dict]:
             deskripsi=("Bulan yang tertulis di keterangan Filia tidak sesuai periode "
                        "promo di lampiran. Minta Filia memperbaiki keterangan."),
         ))
+
+    # 6) Top-up klaim minimum (mis. Diamond "CLAIM MINIMUM RP 50.000"):
+    #    Filia menagih lebih dari rafaksi di lampiran -> selisih perlu konfirmasi.
+    for h in hasil:
+        if "top-up klaim minimum" in (h.alasan or "") and h.konfirmasi > 0:
+            c = h.claim
+            rafaksi_riil = round(c.filia_amount - h.konfirmasi)
+            t.append(dict(
+                id=f"minklaim-{c.invoice}",
+                judul=f"Top-up klaim minimum {c.toko or c.pt}",
+                badge=fmt_rp(h.konfirmasi), badge_type="amber",
+                nilai=round(h.konfirmasi), kategori="min_klaim",
+                konteks=f"{c.toko or c.pt}, invoice {c.invoice}"
+                        + (f", {bulan_panjang(c.periode_mulai)}" if c.periode_mulai else ""),
+                deskripsi=(f"Rafaksi di lampiran hanya {fmt_rp(rafaksi_riil)}, tetapi Filia "
+                           f"menagih {fmt_rp(c.filia_amount)} karena toko menetapkan klaim "
+                           f"minimum. Konfirmasi apakah Olaif menanggung selisih "
+                           f"{fmt_rp(h.konfirmasi)}."),
+            ))
+
+    # 7) Status dipaksa manual: biaya listing / Support New Item (bukan rafaksi diskon)
+    for h in hasil:
+        if getattr(h.claim, "force_status", None):
+            c = h.claim
+            nilai = h.konfirmasi if h.konfirmasi > 0 else h.luar
+            btype = "amber" if h.status == KONFIRMASI else ("red" if h.status == LUAR else "grey")
+            t.append(dict(
+                id=f"listing-{c.invoice}",
+                judul=c.filia_label or "Biaya listing / Support New Item",
+                badge=fmt_rp(nilai) if nilai else "Perlu dicek", badge_type=btype,
+                nilai=round(nilai), kategori="listing",
+                konteks=f"{c.toko or c.pt}, invoice {c.invoice}",
+                deskripsi=(c.force_alasan or h.alasan
+                           or "Biaya di luar skema rafaksi diskon; perlu konfirmasi finance."),
+            ))
 
     # urutkan: amber & merah (ada nilai) dulu, grey terakhir
     order = {"amber": 0, "red": 1, "grey": 2}

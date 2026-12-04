@@ -1,0 +1,29 @@
+{
+ "invoice": "26/X/004",
+ "supermarket": "PT Kage Dwijaya",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Juli 2026",
+   "filia_amount": 438480,
+   "supermarket_doc": "Kwitansi Diamond (Kage Dwijaya) No 03656/MAC/IX/2026, store MAG, periode 1-31 Juli 2026; Surat Konfirmasi Promosi kode supplier F002",
+   "program": "Program Rafaksi Harga Produk OLAIF di Diamond MAG",
+   "periode_mulai": "2026-07-01",
+   "periode_akhir": "2026-07-31",
+   "periode_text": "1-31 Juli 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF ANTISEPTIC WET WIPES 20'S", "qty": 28, "harga": 10000, "disc_pct": 0.10, "rafaksi_per_pcs": 1000, "dpp": null, "ppn": null, "total": 28000},
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF DOUBLE SEAL ZIPLOCK BAG 1.3L", "qty": 20, "harga": 19400, "disc_pct": 0.10, "rafaksi_per_pcs": 1940, "dpp": null, "ppn": null, "total": 38800},
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF POWERFUL CLEANING LIQ DET 1L", "qty": 2, "harga": 38100, "disc_pct": 0.10, "rafaksi_per_pcs": 3810, "dpp": null, "ppn": null, "total": 7620},
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF SOFT FACIAL TISSUE 250'S", "qty": 12, "harga": 11800, "disc_pct": 0.10, "rafaksi_per_pcs": 1180, "dpp": null, "ppn": null, "total": 14160},
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF COMPLETE CARE TOOTHPASTE 200GR", "qty": 29, "harga": 26500, "disc_pct": 0.15, "rafaksi_per_pcs": 3975, "dpp": null, "ppn": null, "total": 115275},
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF PURPLE TOOTHPASTE 200GR", "qty": 23, "harga": 32900, "disc_pct": 0.15, "rafaksi_per_pcs": 4935, "dpp": null, "ppn": null, "total": 113505},
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF DURABLE CLEANING SPONGE", "qty": 8, "harga": 19400, "disc_pct": 0.10, "rafaksi_per_pcs": 1940, "dpp": null, "ppn": null, "total": 15520},
+    {"store_code": "MAG", "store_name": "Diamond MAG", "product": "OLAIF SMOOTH ULTRA FLOSS", "qty": 40, "harga": 26400, "disc_pct": 0.10, "rafaksi_per_pcs": 2640, "dpp": null, "ppn": null, "total": 105600}
+   ],
+   "lampiran_total": 438480,
+   "check": "8 produk Olaif. Jumlah rafaksi = 28.000+38.800+7.620+14.160+115.275+113.505+15.520+105.600 = 438.480 = invoice Filia. Pas. Disc 10% (6 produk) & 15% (2 toothpaste), cocok dengan Surat Konfirmasi Promosi Diamond F002.",
+   "notes": "Diamond store MAG. Rafaksi = qty x harga x disc. Toothpaste Complete Care & Purple disc 15%, sisanya 10%."
+  }
+ ]
+}

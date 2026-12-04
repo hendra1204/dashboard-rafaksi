@@ -31,6 +31,11 @@ CUSTOMER_MAP: dict[str, tuple[str, str | None]] = {
     "PT. Akar Panji Ulung": ("PT. Akar Panji Ulung", None),
     "PT. Doki Market Indonesia": ("PT. Doki Market Indonesia", None),
     "PT. Duta Cahaya Sukses": ("PT. Duta Cahaya Sukses", "Duta Buah"),
+    # Badan hukum lain untuk toko Duta Buah (mis. toko 610003). Kesepakatan
+    # rafaksinya sama -> lampiran memakai `supermarket_alias_kesepakatan` ke
+    # PT Duta Cahaya Sukses. Di sini hanya untuk tampilan (toko = Duta Buah).
+    "PT. Duta Mandiri Jaya": ("PT. Duta Mandiri Jaya", "Duta Buah"),
+    "PT Duta Mandiri Jaya": ("PT. Duta Mandiri Jaya", "Duta Buah"),
     "PT. Gracia Mitra Selaras": ("PT. Gracia Mitra Selaras", "Market City"),
     "PT. Green Fresh": ("PT. Green Fresh", None),
     "PT. Hero Retail Nusantara": ("PT. Hero Retail Nusantara", "Hero Supermarket"),

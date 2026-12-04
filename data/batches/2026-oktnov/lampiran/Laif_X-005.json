@@ -1,0 +1,65 @@
+{
+ "invoice": "26/X/005",
+ "supermarket": "PT Duta Mandiri Jaya",
+ "supermarket_alias_kesepakatan": "PT Duta Cahaya Sukses",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode April 2026",
+   "filia_amount": 28340,
+   "supermarket_doc": "Kwitansi Duta Buah Segar No 610003.V2025.1.20260401.2026043019 (19 Sep 2026), toko 610003, periode 01-30 Apr 2026. Total potongan kwitansi 193.010 mencakup semua merek (Yuuka/Zozo); hanya baris Olaif ditagih.",
+   "program": "Rafaksi PT Filia Sukses Mandiri Periode 01/Apr/2026 - 30/Apr/2026 (Duta Buah, toko 610003)",
+   "periode_mulai": "2026-04-01",
+   "periode_akhir": "2026-04-30",
+   "periode_text": "April 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF COMPLETE CARE TOOTHPASTE 200GR", "qty": 6, "harga": 28400, "disc_pct": 0.10, "rafaksi_per_pcs": 2840, "dpp": null, "ppn": null, "total": 17040},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF ANTISEPTIC WET WIPES 20S", "qty": 9, "harga": 10100, "disc_pct": 0.10, "rafaksi_per_pcs": 1010, "dpp": null, "ppn": null, "total": 9090},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF POWER BLEACH TOILET 500ML", "qty": 1, "harga": 22100, "disc_pct": 0.10, "rafaksi_per_pcs": 2210, "dpp": null, "ppn": null, "total": 2210}
+   ],
+   "lampiran_total": 28340,
+   "check": "Baris Olaif April: 17.040 + 9.090 + 2.210 = 28.340 = invoice Filia. Pas. (Kwitansi Duta toko 610003 total 193.010 termasuk Yuuka/Zozo - bukan tagihan Olaif.)",
+   "notes": "Duta Buah toko 610003 (PT Duta Mandiri Jaya). Disc 10%."
+  },
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Juni 2026",
+   "filia_amount": 27980,
+   "supermarket_doc": "Kwitansi Duta Buah Segar No 610003.V2025.1.20260601.2026063019 (19 Sep 2026), toko 610003, periode 01-30 Jun 2026. Total kwitansi 120.420 (semua merek); hanya baris Olaif ditagih.",
+   "program": "Rafaksi PT Filia Sukses Mandiri Periode 01/Jun/2026 - 30/Jun/2026 (Duta Buah, toko 610003)",
+   "periode_mulai": "2026-06-01",
+   "periode_akhir": "2026-06-30",
+   "periode_text": "Juni 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF COMPLETE CARE TOOTHPASTE 200GR", "qty": 4, "harga": 28400, "disc_pct": 0.10, "rafaksi_per_pcs": 2840, "dpp": null, "ppn": null, "total": 11360},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF PURPLE TOOTHPASTE 200GR", "qty": 2, "harga": 33600, "disc_pct": 0.10, "rafaksi_per_pcs": 3360, "dpp": null, "ppn": null, "total": 6720},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF POWER BLEACH TOILET 500ML", "qty": 3, "harga": 22100, "disc_pct": 0.10, "rafaksi_per_pcs": 2210, "dpp": null, "ppn": null, "total": 6630},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF MULTI-SURFACE ANTIBACTERIAL CLEANER", "qty": 1, "harga": 32700, "disc_pct": 0.10, "rafaksi_per_pcs": 3270, "dpp": null, "ppn": null, "total": 3270}
+   ],
+   "lampiran_total": 27980,
+   "check": "Baris Olaif Juni: 11.360 + 6.720 + 6.630 + 3.270 = 27.980 = invoice Filia. Pas.",
+   "notes": "Disc 10% semua. PERPLE pada dokumen = PURPLE (typo supermarket)."
+  },
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Juli 2026",
+   "filia_amount": 71175,
+   "supermarket_doc": "Kwitansi Duta Buah Segar No 610003.V2025.1.20260701.2026073119 (19 Sep 2026), toko 610003, periode 01-31 Jul 2026. Total kwitansi 144.895 (semua merek); hanya baris Olaif ditagih.",
+   "program": "Rafaksi PT Filia Sukses Mandiri Periode 01/Jul/2026 - 31/Jul/2026 (Duta Buah, toko 610003)",
+   "periode_mulai": "2026-07-01",
+   "periode_akhir": "2026-07-31",
+   "periode_text": "Juli 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF ANTISEPTIC WET WIPES 80S", "qty": 10, "harga": 26900, "disc_pct": 0.10, "rafaksi_per_pcs": 2690, "dpp": null, "ppn": null, "total": 26900},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF PURPLE TOOTHPASTE 200GR", "qty": 6, "harga": 33600, "disc_pct": 0.10, "rafaksi_per_pcs": 3360, "dpp": null, "ppn": null, "total": 20160},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF COMPLETE CARE TOOTHPASTE 200GR", "qty": 3, "harga": 28400, "disc_pct": 0.10, "rafaksi_per_pcs": 2840, "dpp": null, "ppn": null, "total": 8520},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF ANTISEPTIC WET WIPES 20S", "qty": 7, "harga": 10100, "disc_pct": 0.10, "rafaksi_per_pcs": 1010, "dpp": null, "ppn": null, "total": 7070},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF SMOOTH ULTRA FLOSS 50ML", "qty": 1, "harga": 26900, "disc_pct": 0.10, "rafaksi_per_pcs": 2690, "dpp": null, "ppn": null, "total": 2690},
+    {"store_code": "610003", "store_name": "Duta Buah", "product": "OLAIF LIQUID DETERGENT BTL 1 LITER", "qty": 1, "harga": 38900, "disc_pct": 0.15, "rafaksi_per_pcs": 5835, "dpp": null, "ppn": null, "total": 5835}
+   ],
+   "lampiran_total": 71175,
+   "check": "Baris Olaif Juli: 26.900 + 20.160 + 8.520 + 7.070 + 2.690 + 5.835 = 71.175 = invoice Filia. Pas.",
+   "notes": "Disc 10% (5 produk) & 15% (Liquid Detergent 1L). ANTISEPRIC=ANTISEPTIC, PERPLE=PURPLE, TOOHPASTE=TOOTHPASTE (typo supermarket)."
+  }
+ ]
+}

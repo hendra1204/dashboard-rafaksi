@@ -1,0 +1,24 @@
+{
+ "invoice": "26/XI/001",
+ "supermarket": "PT Gracia Mitra Selaras",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Listing Olaif Scented Trash Bag 30L dan 80L",
+   "filia_amount": 4440000,
+   "supermarket_doc": "Promotional Form Market City No 20836 (Dept 14), Supplier PT Filia Sukses Mandiri ID 21550",
+   "program": "Support New Item (listing/display), bukan rafaksi: 4 SKU Olaif Scented Trash Bag (Box/Refill 30L & 80L) x 2 toko (PIK, CBB) x Rp500.000 = Rp4.000.000 + PPN 11% Rp440.000",
+   "periode_mulai": "2026-07-01",
+   "periode_akhir": "2026-07-31",
+   "periode_text": "Juli 2026",
+   "includes_ppn": false,
+   "force_status": "konfirmasi",
+   "force_alasan": "Biaya Support New Item (listing), bukan diskon rafaksi; tidak tercantum di kesepakatan rafaksi. Termasuk PPN 11% Rp440.000. Konfirmasi apakah Olaif menyetujui biaya listing ini.",
+   "rows": [
+    {"store_code": null, "store_name": "PIK + CBB", "product": null, "qty": 8, "harga": 500000, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": 4000000, "ppn": 440000, "total": 4440000}
+   ],
+   "lampiran_total": 4440000,
+   "check": "4 item x 2 toko x Rp500.000 = Rp4.000.000 (Exc Tax) + PPN 11% Rp440.000 = Rp4.440.000 = Grand Total invoice Filia. Cocok persis.",
+   "notes": "Promotional Form Market City No 20836, periode Juli 2026, 'Bill charged to Distributor'. Ini biaya LISTING / Support New Item, bukan rafaksi diskon -> perlu konfirmasi finance (force_status=konfirmasi)."
+  }
+ ]
+}

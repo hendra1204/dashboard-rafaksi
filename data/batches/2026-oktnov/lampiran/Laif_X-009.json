@@ -1,0 +1,22 @@
+{
+ "invoice": "26/X/009",
+ "supermarket": "PT Kage Dwijaya",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Juli 2026",
+   "filia_amount": 50000,
+   "supermarket_doc": "Kwitansi Diamond (Kage Dwijaya) No 01712/PNKM/VIII/2026, store Diamond Panakkukang (Makassar), periode 01-31 Jul 2026; rincian Vendor FB02 entity 06",
+   "program": "Program Rafaksi Harga Produk Olaif di Diamond Panakkukang",
+   "periode_mulai": "2026-07-01",
+   "periode_akhir": "2026-07-31",
+   "periode_text": "1-31 Juli 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "06", "store_name": "Diamond Panakkukang", "product": "OLAIF LIQDET BLUE BLOSSOM BTL 1LTR", "qty": 3, "harga": 38100, "disc_pct": 0.10, "rafaksi_per_pcs": 3810, "dpp": null, "ppn": null, "total": 11430}
+   ],
+   "lampiran_total": 11430,
+   "check": "Rincian Diamond: Liqdet Blue Blossom 1L 11.430 (Grand Total tercetak 11.430). Ditagih Filia 50.000 (minimum klaim Diamond). Selisih 38.570 = top-up ke minimum klaim.",
+   "notes": "Rafaksi nyata hanya 11.430 tapi ditagih 50.000 karena 'CLAIM MINIMUM RP 50.000' Diamond. Selisih 38.570 perlu konfirmasi finance (membayar 50rb untuk rafaksi 11,4rb)."
+  }
+ ]
+}

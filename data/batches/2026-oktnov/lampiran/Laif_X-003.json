@@ -1,0 +1,54 @@
+{
+ "invoice": "26/X/003",
+ "supermarket": "PT Swalayan Sukses Abadi",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode 16-30 Sep 26",
+   "filia_amount": 2025932,
+   "supermarket_doc": "Kwitansi PSSA20261020200008 (30 Sep 2026) / doc 1800080145 / RIS O39491",
+   "program": "OTB-RF HABA OLAIF 264702 (16-30 Sep 26); Income Desc Rafaksi Sep",
+   "periode_mulai": "2026-09-16",
+   "periode_akhir": "2026-09-30",
+   "periode_text": "16-30 Sep 26",
+   "includes_ppn": true,
+   "rows": [
+    {"store_code": null, "store_name": null, "product": null, "qty": null, "harga": null, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": 1825164, "ppn": 200768, "total": 2025932}
+   ],
+   "lampiran_total": 2025932,
+   "check": "Nilai dokumen HABA dari kwitansi PSSA20261020200008 = 2.025.932 (termasuk PPN). DPP=round(2.025.932/1,11)=1.825.164; PPN=200.768. Baris produk tidak ditranskrip (format Food Hall; keputusan di level dokumen + PPN, sesuai acuan v5).",
+   "notes": "Food Hall: 3 dokumen (HABA/HOME/CLEANING) dalam 1 kwitansi, periode rafaksi 16-30 Sep 2026 (ditagih di invoice Oktober). Nilai sudah termasuk PPN 11% -> bagian PPN perlu konfirmasi."
+  },
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode 16-30 Sep 26",
+   "filia_amount": 282011,
+   "supermarket_doc": "Kwitansi PSSA20261020200008 (30 Sep 2026) / doc 1800080202 / RIS O39548",
+   "program": "OTB-RF HOME OLAIF 264703 (16-30 Sep 26); Income Desc Rafaksi Sep",
+   "periode_mulai": "2026-09-16",
+   "periode_akhir": "2026-09-30",
+   "periode_text": "16-30 Sep 26",
+   "includes_ppn": true,
+   "rows": [
+    {"store_code": null, "store_name": null, "product": null, "qty": null, "harga": null, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": 254064, "ppn": 27947, "total": 282011}
+   ],
+   "lampiran_total": 282011,
+   "check": "Dokumen HOME dari kwitansi = 282.011 (termasuk PPN). DPP=254.064; PPN=27.947.",
+   "notes": "Bagian dari kwitansi PSSA20261020200008."
+  },
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode 16-30 Sep 26",
+   "filia_amount": 412173,
+   "supermarket_doc": "Kwitansi PSSA20261020200008 (30 Sep 2026) / doc 1800080039 / RIS O39385",
+   "program": "OTB-RF CLEANING OLAIF (16-30 Sep 26); Income Desc Rafaksi Sep",
+   "periode_mulai": "2026-09-16",
+   "periode_akhir": "2026-09-30",
+   "periode_text": "16-30 Sep 26",
+   "includes_ppn": true,
+   "rows": [
+    {"store_code": null, "store_name": null, "product": null, "qty": null, "harga": null, "disc_pct": null, "rafaksi_per_pcs": null, "dpp": 371327, "ppn": 40846, "total": 412173}
+   ],
+   "lampiran_total": 412173,
+   "check": "Dokumen CLEANING dari kwitansi = 412.173 (termasuk PPN). DPP=371.327; PPN=40.846.",
+   "notes": "Bagian dari kwitansi PSSA20261020200008. Total 3 dokumen = 2.720.116 = nilai invoice Filia."
+  }
+ ]
+}

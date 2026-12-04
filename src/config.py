@@ -14,6 +14,7 @@ DATA_DIR = BASE_DIR / "data"
 KESEPAKATAN_DIR = DATA_DIR / "kesepakatan"
 INVOICE_DIR = DATA_DIR / "invoice"
 CONTOH_DIR = DATA_DIR / "contoh"
+BATCHES_DIR = DATA_DIR / "batches"      # lampiran hasil baca per batch tagihan (ter-commit)
 
 OUTPUT_DIR = BASE_DIR / "output"
 CACHE_DIR = OUTPUT_DIR / "cache_lampiran"   # cache hasil baca PDF (JSON per invoice)

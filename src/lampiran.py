@@ -70,6 +70,19 @@ class Claim:
     includes_ppn: bool
     rows: list[dict] = field(default_factory=list)
     sumber_json: str = ""
+    # PT yang dipakai untuk mencari kesepakatan. Sama dengan `pt`, kecuali bila
+    # JSON memberi `supermarket_alias_kesepakatan` (mis. toko dengan badan hukum
+    # berbeda tetapi kesepakatan rafaksinya sama -> PT Duta Mandiri Jaya memakai
+    # kesepakatan PT Duta Cahaya Sukses).
+    pt_match: str = ""
+    # Status yang dipaksa manual (mis. biaya listing/Support New Item yang bukan
+    # rafaksi). Bila diisi, mesin memakai ini alih-alih mengecek per produk.
+    force_status: str | None = None
+    force_alasan: str = ""
+
+    def __post_init__(self):
+        if not self.pt_match:
+            self.pt_match = self.pt
 
 
 def load_lampiran(path) -> list[Claim]:
@@ -79,6 +92,10 @@ def load_lampiran(path) -> list[Claim]:
     inv = d.get("invoice")
     sm = d.get("supermarket", "")
     pt, toko = pt_toko_from_supermarket(sm)
+    # PT untuk mencari kesepakatan: ikut alias bila ada (badan hukum beda,
+    # kesepakatan sama), selain itu sama dengan PT tampilan.
+    alias = d.get("supermarket_alias_kesepakatan")
+    pt_match = pt_toko_from_supermarket(alias)[0] if alias else pt
     claims: list[Claim] = []
     for cl in d.get("claim_lines", []):
         claims.append(Claim(
@@ -94,6 +111,9 @@ def load_lampiran(path) -> list[Claim]:
             includes_ppn=bool(cl.get("includes_ppn")),
             rows=cl.get("rows", []) or [],
             sumber_json=os.path.basename(str(path)),
+            pt_match=pt_match,
+            force_status=cl.get("force_status"),
+            force_alasan=cl.get("force_alasan", "") or "",
         ))
     return claims
 

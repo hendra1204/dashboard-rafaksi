@@ -1,0 +1,24 @@
+{
+ "invoice": "26/X/007",
+ "supermarket": "PT Kage Dwijaya",
+ "claim_lines": [
+  {
+   "filia_label": "Claim Rafaksi Olaif Periode Agustus 2026",
+   "filia_amount": 50000,
+   "supermarket_doc": "Kwitansi Diamond (Kage Dwijaya) No 01906/PNKM/IX/2026, store Diamond Panakkukang (Makassar), periode 01-31 Ags 2026; rincian Vendor FB02 entity 06",
+   "program": "Program Rafaksi Harga Produk Olaif di Diamond Panakkukang",
+   "periode_mulai": "2026-08-01",
+   "periode_akhir": "2026-08-31",
+   "periode_text": "1-31 Agustus 2026",
+   "includes_ppn": false,
+   "rows": [
+    {"store_code": "06", "store_name": "Diamond Panakkukang", "product": "OLAIF DOUBLE SEAL ZIPLOCK BAG 1.8LTR", "qty": 8, "harga": 26800, "disc_pct": 0.10, "rafaksi_per_pcs": 2680, "dpp": null, "ppn": null, "total": 21440},
+    {"store_code": "06", "store_name": "Diamond Panakkukang", "product": "OLAIF DURABLE CLEANING SPONGE 3P", "qty": 3, "harga": 19400, "disc_pct": 0.10, "rafaksi_per_pcs": 1940, "dpp": null, "ppn": null, "total": 5820},
+    {"store_code": "06", "store_name": "Diamond Panakkukang", "product": "OLAIF MAGIC SPONGE MULTI PURPOSE 4P", "qty": 6, "harga": 33800, "disc_pct": 0.10, "rafaksi_per_pcs": 3380, "dpp": null, "ppn": null, "total": 20280}
+   ],
+   "lampiran_total": 47540,
+   "check": "Rincian Diamond: Ziplock 1.8L 21.440 + Durable Sponge 5.820 + Magic Sponge 20.280 = 47.540 (Grand Total tercetak 47.540). Ditagih Filia 50.000 (minimum klaim Diamond Rp50.000). Selisih 2.460 = top-up ke minimum klaim.",
+   "notes": "Diamond menerapkan 'CLAIM MINIMUM RP 50.000'. Rafaksi nyata hanya 47.540; selisih 2.460 perlu konfirmasi apakah Olaif menanggung top-up minimum."
+  }
+ ]
+}
