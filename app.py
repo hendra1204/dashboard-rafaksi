@@ -8,11 +8,8 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import glob
-import hashlib
-import hmac
 import html
 import os
-import time
 
 import streamlit as st
 
@@ -227,80 +224,10 @@ def _load(batch_id: str, ref_iso: str, lampiran_dir: str, periode: str, ver: str
 
 
 # --------------------------------------------------------------- gerbang kata sandi
-# Sesi login bertahan saat halaman di-refresh: setelah login, status disimpan
-# sebagai token bertanda-tangan (HMAC) di URL (?sid=...). Token berlaku 15 menit;
-# diperpanjang saat ada aktivitas. Idle 15 menit -> token kadaluarsa -> login lagi.
-# Tidak memakai komponen/iframe JS (tidak andal di Streamlit Cloud) -> cek idle
-# dilakukan di sisi server (Python) tiap kali app jalan.
-IDLE_TTL = 15 * 60  # detik
-
-
-def _token_rahasia() -> bytes:
-    return ((os.getenv("DASHBOARD_PASSWORD") or "") + "|olaif-rafaksi").encode()
-
-
-def _buat_token(ttl: int = IDLE_TTL) -> str:
-    exp = str(int(time.time()) + ttl)
-    sig = hmac.new(_token_rahasia(), exp.encode(), hashlib.sha256).hexdigest()[:32]
-    return base64.urlsafe_b64encode(f"{exp}.{sig}".encode()).decode()
-
-
-def _token_exp(tok: str) -> int:
-    """Waktu kadaluarsa (epoch) bila token sah, else 0."""
-    try:
-        exp, sig = base64.urlsafe_b64decode(tok.encode()).decode().split(".", 1)
-        baik = hmac.new(_token_rahasia(), exp.encode(), hashlib.sha256).hexdigest()[:32]
-        return int(exp) if hmac.compare_digest(sig, baik) else 0
-    except Exception:
-        return 0
-
-
-def _set_sid(paksa: bool = False):
-    """Tulis/segarkan token di URL. Hanya menulis bila perlu (hemat update URL)."""
-    try:
-        sisa = _token_exp(st.query_params.get("sid", "")) - int(time.time())
-        if paksa or sisa < IDLE_TTL // 2:   # tulis ulang hanya bila < 7,5 menit
-            st.query_params["sid"] = _buat_token()
-    except Exception:
-        pass
-
-
-def _hapus_sid():
-    try:
-        if "sid" in st.query_params:
-            del st.query_params["sid"]
-    except Exception:
-        pass
-
-
 def _gerbang_sandi():
     sandi = (os.getenv("DASHBOARD_PASSWORD") or "").strip()
-    if not sandi:
+    if not sandi or st.session_state.get("auth_ok"):
         return  # tanpa sandi di .env -> bebas (mis. pemakaian di LAN)
-
-    now = int(time.time())
-
-    # Sudah login di sesi ini: cek idle di sisi server, lalu perpanjang.
-    if st.session_state.get("auth_ok"):
-        if now - int(st.session_state.get("last_activity", now)) > IDLE_TTL:
-            # idle > 15 menit -> logout
-            st.session_state.pop("auth_ok", None)
-            _hapus_sid()
-        else:
-            st.session_state["last_activity"] = now
-            _set_sid()
-            return
-
-    # Belum login di sesi ini: pulihkan dari token di URL (bertahan saat refresh).
-    if not st.session_state.get("auth_ok"):
-        exp = _token_exp(st.query_params.get("sid", ""))
-        if exp > now:
-            st.session_state.auth_ok = True
-            st.session_state["last_activity"] = now
-            _set_sid(paksa=True)
-            return
-        _hapus_sid()
-
     st.markdown(
         '<div style="max-width:400px;margin:11vh auto 10px;text-align:center">'
         f'<img src="data:image/png;base64,{_logo_b64("olaif-teal.png")}" style="height:40px"/>'
@@ -314,8 +241,6 @@ def _gerbang_sandi():
         if st.button("Masuk", type="primary", use_container_width=True):
             if pw == sandi:
                 st.session_state.auth_ok = True
-                st.session_state["last_activity"] = int(time.time())
-                _set_sid(paksa=True)
                 st.rerun()
             else:
                 st.error("Kata sandi salah.")
