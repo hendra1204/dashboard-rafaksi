@@ -286,6 +286,13 @@ def _gerbang_sandi():
     now = int(time.time())
     baru_logout = False
 
+    # [DEBUG STAGING] tampilkan apa yang dilihat server dari cookie request.
+    try:
+        _ck = dict(st.context.cookies)
+    except Exception as _e:
+        _ck = {"__err__": str(_e)}
+    st.caption(f"DBG cookies keys={list(_ck.keys())} olaif_sid={_ck.get(COOKIE)!r}")
+
     # Sudah login di sesi ini: cek idle di sisi server, lalu perpanjang cookie.
     if st.session_state.get("auth_ok"):
         if now - int(st.session_state.get("last_activity", now)) > IDLE_TTL:
