@@ -8,10 +8,14 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import glob
+import hashlib
+import hmac
 import html
 import os
+import time
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from dotenv import load_dotenv
 
@@ -224,10 +228,83 @@ def _load(batch_id: str, ref_iso: str, lampiran_dir: str, periode: str, ver: str
 
 
 # --------------------------------------------------------------- gerbang kata sandi
+# Sesi login bertahan saat halaman di-refresh: setelah login, token bertanda-tangan
+# (HMAC) disimpan di COOKIE browser (bukan st.query_params yang tidak kompatibel
+# dengan Streamlit Cloud). Cookie berumur 15 menit; diperpanjang saat ada aktivitas.
+# Idle 15 menit -> cookie kadaluarsa / token lewat -> login lagi. Cek idle dalam-sesi
+# dilakukan di sisi server (Python).
+IDLE_TTL = 15 * 60  # detik
+COOKIE = "olaif_sid"
+
+
+def _token_rahasia() -> bytes:
+    return ((os.getenv("DASHBOARD_PASSWORD") or "") + "|olaif-rafaksi").encode()
+
+
+def _buat_token(ttl: int = IDLE_TTL) -> str:
+    exp = str(int(time.time()) + ttl)
+    sig = hmac.new(_token_rahasia(), exp.encode(), hashlib.sha256).hexdigest()[:32]
+    return base64.urlsafe_b64encode(f"{exp}.{sig}".encode()).decode()
+
+
+def _token_exp(tok: str | None) -> int:
+    """Waktu kadaluarsa (epoch) bila token sah, else 0."""
+    try:
+        exp, sig = base64.urlsafe_b64decode((tok or "").encode()).decode().split(".", 1)
+        baik = hmac.new(_token_rahasia(), exp.encode(), hashlib.sha256).hexdigest()[:32]
+        return int(exp) if hmac.compare_digest(sig, baik) else 0
+    except Exception:
+        return 0
+
+
+def _baca_cookie() -> str | None:
+    """Baca cookie token dari request (native, sinkron, tanpa quirk timing)."""
+    try:
+        return st.context.cookies.get(COOKIE)
+    except Exception:
+        return None
+
+
+def _tulis_cookie_js(token: str | None = None, hapus: bool = False):
+    """Set/hapus cookie lewat JS kecil di iframe srcdoc (same-origin -> window.parent).
+    Tidak memakai st.query_params (yang bikin blank di Streamlit Cloud)."""
+    if hapus:
+        c = f'{COOKIE}=; max-age=0; path=/; SameSite=Strict'
+    else:
+        c = f'{COOKIE}={token}; max-age={IDLE_TTL}; path=/; SameSite=Strict'
+    components.html(
+        '<script>try{window.parent.document.cookie=' + repr(c).replace("'", '"') + ';}catch(e){}</script>',
+        height=0,
+    )
+
+
 def _gerbang_sandi():
     sandi = (os.getenv("DASHBOARD_PASSWORD") or "").strip()
-    if not sandi or st.session_state.get("auth_ok"):
+    if not sandi:
         return  # tanpa sandi di .env -> bebas (mis. pemakaian di LAN)
+
+    now = int(time.time())
+    baru_logout = False
+
+    # Sudah login di sesi ini: cek idle di sisi server, lalu perpanjang cookie.
+    if st.session_state.get("auth_ok"):
+        if now - int(st.session_state.get("last_activity", now)) > IDLE_TTL:
+            st.session_state.pop("auth_ok", None)   # idle > 15 menit -> logout
+            baru_logout = True
+            _tulis_cookie_js(hapus=True)
+        else:
+            st.session_state["last_activity"] = now
+            _tulis_cookie_js(_buat_token())
+            return
+
+    # Belum login di sesi ini: pulihkan dari cookie (bertahan saat refresh).
+    if not baru_logout and not st.session_state.get("auth_ok"):
+        if _token_exp(_baca_cookie()) > now:
+            st.session_state.auth_ok = True
+            st.session_state["last_activity"] = now
+            _tulis_cookie_js(_buat_token())
+            return
+
     st.markdown(
         '<div style="max-width:400px;margin:11vh auto 10px;text-align:center">'
         f'<img src="data:image/png;base64,{_logo_b64("olaif-teal.png")}" style="height:40px"/>'
@@ -241,6 +318,9 @@ def _gerbang_sandi():
         if st.button("Masuk", type="primary", use_container_width=True):
             if pw == sandi:
                 st.session_state.auth_ok = True
+                st.session_state["last_activity"] = int(time.time())
+                # cookie ditulis pada run berikutnya (jalur authed) supaya JS-nya
+                # sempat jalan -> tidak terpotong st.rerun().
                 st.rerun()
             else:
                 st.error("Kata sandi salah.")
