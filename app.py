@@ -8,10 +8,14 @@ from __future__ import annotations
 import base64
 import datetime as dt
 import glob
+import hashlib
+import hmac
 import html
 import os
+import time
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from dotenv import load_dotenv
 
@@ -224,10 +228,93 @@ def _load(batch_id: str, ref_iso: str, lampiran_dir: str, periode: str, ver: str
 
 
 # --------------------------------------------------------------- gerbang kata sandi
+# Sesi login bertahan saat halaman di-refresh: setelah login, kita simpan token
+# bertanda-tangan di URL (?sid=...). Token berlaku 15 menit dan DIPERPANJANG tiap
+# kali app jalan (= tiap ada aktivitas). Idle 15 menit -> token kadaluarsa -> harus
+# login lagi. Timer di browser (lihat _pasang_idle_logout) memuat ulang halaman
+# otomatis setelah 15 menit tanpa aktivitas supaya gerbang muncul sendiri.
+IDLE_TTL = 15 * 60  # detik (15 menit)
+
+
+def _token_rahasia() -> bytes:
+    # Kunci tanda tangan = kata sandi dashboard (tidak pernah dikirim ke browser).
+    return ((os.getenv("DASHBOARD_PASSWORD") or "") + "|olaif-rafaksi").encode()
+
+
+def _buat_token(ttl: int = IDLE_TTL) -> str:
+    exp = str(int(time.time()) + ttl)
+    sig = hmac.new(_token_rahasia(), exp.encode(), hashlib.sha256).hexdigest()[:32]
+    return base64.urlsafe_b64encode(f"{exp}.{sig}".encode()).decode()
+
+
+def _token_valid(tok: str) -> bool:
+    try:
+        exp, sig = base64.urlsafe_b64decode(tok.encode()).decode().split(".", 1)
+        baik = hmac.new(_token_rahasia(), exp.encode(), hashlib.sha256).hexdigest()[:32]
+        return hmac.compare_digest(sig, baik) and time.time() < int(exp)
+    except Exception:
+        return False
+
+
+def _set_sid():
+    """Tulis/segarkan token sesi di URL (geser masa berlaku ke +15 menit)."""
+    try:
+        st.query_params["sid"] = _buat_token()
+    except Exception:
+        pass
+
+
+def _hapus_sid():
+    try:
+        del st.query_params["sid"]
+    except Exception:
+        pass
+
+
+def _pasang_idle_logout():
+    """Timer di browser: muat ulang halaman setelah 15 menit tanpa aktivitas."""
+    components.html(
+        """
+        <script>
+        (function(){
+          try{
+            var P = window.parent, D = P.document, MS = %d * 1000;
+            if (!P.__olaifIdle){
+              P.__olaifIdle = function(){
+                clearTimeout(P.__olaifIdleT);
+                P.__olaifIdleT = P.setTimeout(function(){ try{ P.location.reload(); }catch(e){} }, MS);
+              };
+              ['mousemove','mousedown','keydown','scroll','touchstart','click','wheel']
+                .forEach(function(ev){ D.addEventListener(ev, P.__olaifIdle, {passive:true}); });
+            }
+            P.__olaifIdle();
+          }catch(e){}
+        })();
+        </script>
+        """ % IDLE_TTL,
+        height=0,
+    )
+
+
 def _gerbang_sandi():
     sandi = (os.getenv("DASHBOARD_PASSWORD") or "").strip()
-    if not sandi or st.session_state.get("auth_ok"):
+    if not sandi:
         return  # tanpa sandi di .env -> bebas (mis. pemakaian di LAN)
+
+    # Sudah login di sesi ini -> cukup perpanjang token lalu lanjut.
+    if st.session_state.get("auth_ok"):
+        _set_sid()
+        return
+
+    # Belum login di sesi ini: coba pulihkan dari token di URL (bertahan saat refresh).
+    tok = st.query_params.get("sid")
+    if tok and _token_valid(tok):
+        st.session_state.auth_ok = True
+        _set_sid()  # geser masa berlaku
+        return
+    if tok:
+        _hapus_sid()  # token kadaluarsa/rusak -> bersihkan
+
     st.markdown(
         '<div style="max-width:400px;margin:11vh auto 10px;text-align:center">'
         f'<img src="data:image/png;base64,{_logo_b64("olaif-teal.png")}" style="height:40px"/>'
@@ -241,6 +328,7 @@ def _gerbang_sandi():
         if st.button("Masuk", type="primary", use_container_width=True):
             if pw == sandi:
                 st.session_state.auth_ok = True
+                _set_sid()
                 st.rerun()
             else:
                 st.error("Kata sandi salah.")
@@ -248,6 +336,10 @@ def _gerbang_sandi():
 
 
 _gerbang_sandi()
+
+# Timer auto-logout 15 menit (hanya saat dashboard terbuka & ada kata sandi).
+if (os.getenv("DASHBOARD_PASSWORD") or "").strip():
+    _pasang_idle_logout()
 
 # Tarik file unggahan permanen dari Supabase Storage (sekali per sesi) supaya
 # file yang di-upload sebelumnya tidak hilang walau app cloud sempat restart.
